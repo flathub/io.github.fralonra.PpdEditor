@@ -1,6 +1,6 @@
 app-id: io.github.fralonra.PpdEditor
 runtime: org.freedesktop.Platform
-runtime-version: "25.08"
+runtime-version: "26.08"
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -10,7 +10,8 @@ finish-args:
   - --device=dri
   - --filesystem=home
   - --share=ipc
-  - --socket=x11
+  - --socket=wayland
+  - --socket=fallback-x11
 
 build-options:
   env:
@@ -22,8 +23,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/fralonra/ppd-editor
-        tag: v0.1.2_1
-        commit: 55940bcf321741eeabf45c12baf73f0ec3c3e273
+        tag: v0.2.1
+        commit: 549ae042a825caca48538de78c143205dedac1f6
       - cargo-sources.json
     buildsystem: simple
     build-commands:
